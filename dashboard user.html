@@ -1,0 +1,156 @@
+<!-- ================= user-dashboard.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LDVS | User Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* DASHBOARD LAYOUT */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #020617;
+      padding: 25px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .sidebar ul li {
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar ul li:hover {
+      background: #0f172a;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .card {
+      background: #020617;
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 20px;
+    }
+
+    .upload-box {
+      border: 2px dashed #38bdf8;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .upload-box input {
+      margin-top: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      background: #facc15;
+      color: #020617;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>User Panel</h2>
+    <ul>
+      <li>🏠 Dashboard</li>
+      <li>📄 Apply Certificate</li>
+      <li>📤 Upload Documents</li>
+      <li>📊 Application Status</li>
+      <li>🚪 Logout</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- APPLY CERTIFICATE -->
+    <div class="card">
+      <h3>Apply for Verified Domicile Certificate</h3>
+      <div class="grid">
+        <div class="form-group">
+          <label>Certificate Type</label>
+          <select>
+            <option>Domicile Certificate</option>
+            <option>Local Certificate</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <input type="text" placeholder="Enter district" />
+        </div>
+        <div class="form-group full">
+          <label>Reason for Application</label>
+          <textarea rows="3"></textarea>
+        </div>
+      </div>
+      <br />
+      <button class="btn">Submit Application</button>
+      <span class="status">Pending</span>
+    </div>
+
+    <!-- UPLOAD DOCUMENTS -->
+    <div class="card">
+      <h3>Upload Required Documents</h3>
+
+      <div class="grid">
+        <div class="upload-box">
+          <p><strong>CNIC (Front Side)</strong></p>
+          <input type="file" />
+        </div>
+
+        <div class="upload-box">
+          <p><strong>CNIC (Back Side)</strong></p>
+          <input type="file" />
+        </div>
+
+        <div class="upload-box">
+          <p><strong>Local Certificate (Non-Verified)</strong></p>
+          <input type="file" />
+        </div>
+      </div>
+
+      <br />
+      <button class="btn">Upload Documents</button>
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
